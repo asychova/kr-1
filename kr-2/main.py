@@ -28,3 +28,14 @@ def counter(lst, target):
             total += 1
             
     return total
+
+def palindrome(text):
+    clean_text = text.replace(" ", "").lower()
+    
+    if len(clean_text) <= 1:
+        return True
+        
+    if clean_text[0] != clean_text[-1]:
+        return False
+        
+    return palindrome(clean_text[1:-1])
