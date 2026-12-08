@@ -17,3 +17,14 @@ def try_deconstruct(text, separator):
             
     result.append(current_word)
     return result
+
+def counter(lst, target):
+    total = 0
+    
+    for item in lst:
+        if isinstance(item, list):
+            total += counter(item, target)
+        elif item == target:
+            total += 1
+            
+    return total
