@@ -50,3 +50,16 @@ def timer(func):
         print(f"Elapsed time: {end_time - start_time}s")
         return result
     return wrapper
+
+def permutations(n):
+    def generate(elements):
+        if len(elements) <= 1:
+            yield elements
+        else:
+            for i in range(len(elements)):
+                current = elements[i]
+                remaining = elements[:i] + elements[i+1:]
+                for p in generate(remaining):
+                    yield [current] + p
+
+    return generate(list(range(1, n + 1)))
